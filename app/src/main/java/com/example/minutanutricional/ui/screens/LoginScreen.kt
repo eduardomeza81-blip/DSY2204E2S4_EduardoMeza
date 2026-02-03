@@ -66,7 +66,7 @@ fun LoginScreen(
         )
         {
             Text(
-                text = "TeAcompaño",
+                text = "Ingres@MiReceta",
                 color = Color.DarkGray,
                 style = MaterialTheme.typography.headlineLarge
             )

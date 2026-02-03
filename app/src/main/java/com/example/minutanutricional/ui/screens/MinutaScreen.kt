@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,7 +57,8 @@ fun MinutaScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp)
-        ) { Text("Panel de lectura y comunicación", style = MaterialTheme.typography.headlineSmall)
+        ) { Text("MinutaVerde", style = MaterialTheme.typography.headlineMedium,
+            color = Color (0xFF7ED957))
             Spacer(modifier = Modifier.height(12.dp))
 
             LazyVerticalGrid(
@@ -82,15 +84,16 @@ fun MinutaScreen(
 
 @Composable
 private fun RecetaCard(receta: Receta) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(),    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),colors = CardDefaults.cardColors(containerColor= Color.White.copy(alpha = 0.92f))) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(receta.dia, style = MaterialTheme.typography.titleMedium)
-            //Text(receta.nombre, style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(6.dp))
-            //Text(receta.recomendacion, style = MaterialTheme.typography.bodyMedium)
-            Spacer(modifier = Modifier.height(8.dp))
+            Text(receta.nombre, style = MaterialTheme.typography.bodyLarge)
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(receta.recomendacion, style = MaterialTheme.typography.bodyMedium)
+            Spacer(modifier = Modifier.height(10.dp))
             Button(onClick = { /* acción simple */ }, modifier = Modifier.fillMaxWidth()) {
-                Text("Seleccionar")
+                Text("Ver recetas")
             }
         }
     }
